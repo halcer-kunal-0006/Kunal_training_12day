@@ -55,3 +55,51 @@ def test_checkpoint_round_trip(tmp_path):
     save_checkpoint(a, tmp_path / "m.npz")
     load_checkpoint(b, tmp_path / "m.npz")
     assert all(np.array_equal(a.params[k], b.params[k]) for k in a.params)
+
+
+# ---- Day 12 additions ----
+from src.data import load_split
+from src.train import _add_decay
+
+
+def test_default_fit_matches_day11():
+    # Day 11 settings must still give the Day 11 result (best epoch 94), so old and new runs compare.
+    d = load_split(42)
+    h = fit(ANN([30, 16, 8, 1], seed=42), d, lr=0.1, batch_size=32, epochs=300, patience=20, seed=42)
+    assert h["best_epoch"] == 94
+
+
+def test_weight_decay_shrinks_weights():
+    def norm(wd):
+        m = ANN([4, 8, 1], seed=0)
+        fit(m, toy(), epochs=20, patience=20, weight_decay=wd)
+        return sum((w ** 2).sum() for k, w in m.params.items() if k.startswith("W"))
+    assert norm(0.1) < norm(0.0)
+
+
+def test_weight_decay_leaves_biases_out():
+    params = {"W1": np.full((2, 2), 3.0), "b1": np.full((1, 2), 3.0)}
+    grads = {"W1": np.zeros((2, 2)), "b1": np.zeros((1, 2))}
+    out = _add_decay(grads, params, 0.5)
+    assert np.allclose(out["W1"], 1.5) and np.allclose(out["b1"], 0.0)
+
+
+def test_full_batch_one_update_per_epoch():
+    h = fit(ANN([4, 8, 1], seed=0), toy(), batch_size=10_000, epochs=3, patience=3)
+    assert h["updates_per_epoch"] == 1
+
+
+def test_updates_per_epoch_counts_partial_batch():
+    h = fit(ANN([4, 8, 1], seed=0), toy(n=200), batch_size=32, epochs=2, patience=2)
+    assert h["updates_per_epoch"] == 7  # 6 full batches + 1 partial
+
+
+def test_history_has_seconds():
+    h = fit(ANN([4, 8, 1], seed=0), toy(), epochs=2, patience=2)
+    assert h["seconds"] > 0
+
+
+@pytest.mark.parametrize("opt,lr", [("momentum", 0.05), ("adam", 0.01)])
+def test_other_optimizers_learn(opt, lr):
+    h = fit(ANN([4, 8, 1], seed=0), toy(), lr=lr, optimizer=opt, epochs=30, patience=30)
+    assert h["train_loss"][-1] < h["train_loss"][0] * 0.7
