@@ -40,7 +40,7 @@ I wrote these predictions in `docs/hypotheses.md` and committed them **before** 
 - **3 seeds per setting** (0, 1, 2). The seed changes the starting weights and the batch order. The train/validation/test split is fixed (seed 42), so differences come from training, not from which rows landed where.
 - **Same seed, same starting weights** in every setting, so setting A and setting B begin from the same network.
 - **A difference only counts if it's bigger than the std across seeds.** Otherwise I call it unclear.
-- **Validation picks, test judges.** I chose the final setting from validation numbers and wrote the rule down (`docs/analysis.md`) before looking at the test set. The test set was scored once, in `final_eval.py`.
+- **Validation picks, test judges.** I chose the final setting from validation numbers and wrote the rule down (`docs/analysis.md`) before looking at the test set. The test set was only scored by `final_eval.py` (see Limitations).
 
 ## The three optimizers, in my own words
 
@@ -173,6 +173,7 @@ These are the same within noise. The chosen setting matches the baseline in abou
 ## Limitations
 
 - **3 seeds.** I can see big effects (batch 8 vs full batch, lr 0.001 vs 0.1). I can't resolve differences of a few thousandths in loss.
+- **The test set was scored twice.** I ran `final_eval.py` once to get the numbers and once more to save its output. The output was identical and I changed no setting in between, but it's not strictly "once".
 - **One dataset, one split, 114 validation rows and 114 test rows.** One row is 0.9 points of accuracy.
 - **One-at-a-time grids.** I never tested interactions, such as Adam with batch 8 or a large learning rate with weight decay.
 - **Optimizer comparison is not tuned.** Each got one learning rate.
