@@ -47,6 +47,7 @@ def test_huge_lr_collapses_without_nan_and_is_flagged():
 def test_oscillating_lr_is_flagged_unstable_even_though_best_epoch_looks_fine():
     r = run_one(dict(BASE, lr=5.0, epochs=30), 0)
     assert r["unstable"] is True  # best epoch restored, but later epochs blew up
+    assert r["peak_val_loss"] > 3 * min(r["val_loss"])
 
 
 def test_normal_run_is_not_flagged_unstable():
@@ -104,3 +105,10 @@ def test_summarize_all_diverged_gives_none():
 def test_summarize_keeps_group_order():
     labels = [s["label"] for s in summarize([_row("b", 0, False), _row("a", 0, False), _row("b", 1, False)])]
     assert labels == ["b", "a"]
+
+
+def test_healthy_run_with_high_initial_loss_is_not_unstable():
+    # Epoch 0 loss is far above the best loss in every normal run; that is learning, not instability.
+    r = run_one(dict(BASE, epochs=60, patience=60), 0)
+    assert r["val_loss"][0] > 3 * min(r["val_loss"])
+    assert r["unstable"] is False

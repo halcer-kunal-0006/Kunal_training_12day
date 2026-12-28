@@ -8,7 +8,7 @@ from src.diagnose import metrics
 
 SIZES = [30, 16, 8, 1]
 SPLIT_SEED = 42  # fixed: seeds below change init and shuffling, not which rows are in which set
-UNSTABLE_FACTOR = 3  # unstable = some epoch's val loss is more than 3x the best val loss
+UNSTABLE_FACTOR = 3  # unstable = after the best epoch, val loss rises above 3x the best val loss
 BASE = dict(optimizer="sgd", lr=0.1, batch_size=32, weight_decay=0.0, epochs=300, patience=20)
 
 
@@ -36,9 +36,11 @@ def run_one(cfg, seed):
     out.update({k: h[k] for k in ("best_epoch", "seconds", "updates_per_epoch",
                                   "train_loss", "val_loss", "train_acc", "val_acc")})
     out["epochs_run"] = len(h["val_loss"])
-    # early stopping restores the best epoch, which can hide a run that blew up afterwards; flag it
-    out["unstable"] = bool(max(h["val_loss"]) > UNSTABLE_FACTOR * min(h["val_loss"]))
-    out["peak_val_loss"] = float(max(h["val_loss"]))
+    # early stopping restores the best epoch, which can hide a run that blew up afterwards; flag it.
+    # Only epochs from the best one onward count: the first epochs are always high, that is just learning.
+    after_best = h["val_loss"][h["best_epoch"]:]
+    out["peak_val_loss"] = float(max(after_best))
+    out["unstable"] = bool(max(after_best) > UNSTABLE_FACTOR * min(h["val_loss"]))
     for name in ("train", "val"):  # model holds the best weights now
         p = model.forward(d[f"X_{name}"])
         out["final"][name] = dict(loss=bce(p, d[f"y_{name}"]), **metrics(d[f"y_{name}"], p))

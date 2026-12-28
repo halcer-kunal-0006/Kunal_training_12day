@@ -1,0 +1,54 @@
+{
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "base": {
+    "optimizer": "sgd",
+    "lr": 0.1,
+    "batch_size": 32,
+    "weight_decay": 0.0,
+    "epochs": 300,
+    "patience": 20
+  },
+  "grids": {
+    "lr": [
+      0.001,
+      0.01,
+      0.1,
+      0.5,
+      5.0
+    ],
+    "batch": [
+      8,
+      32,
+      128,
+      341
+    ],
+    "optimizer": [
+      {
+        "optimizer": "sgd",
+        "lr": 0.1
+      },
+      {
+        "optimizer": "momentum",
+        "lr": 0.01
+      },
+      {
+        "optimizer": "adam",
+        "lr": 0.001
+      }
+    ],
+    "weight_decay": [
+      0.0,
+      0.001,
+      0.01
+    ]
+  },
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "sklearn": "1.10.0",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "total_seconds": 6.4
+}
