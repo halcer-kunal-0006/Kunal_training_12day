@@ -1,0 +1,23 @@
+
+== lr ==
+lr=0.001                           div 0 unst 0 coll 0 | val loss 0.1946±0.1068 | val acc 0.962 | best ep 299.0 | gap -0.011 | 0.21s
+lr=0.01                            div 0 unst 0 coll 0 | val loss 0.0528±0.0126 | val acc 0.971 | best ep 299.0 | gap 0.018 | 0.21s
+lr=0.1                             div 0 unst 0 coll 0 | val loss 0.0357±0.0048 | val acc 0.985 | best ep 80.3 | gap 0.008 | 0.07s
+lr=0.5                             div 0 unst 0 coll 0 | val loss 0.0334±0.0001 | val acc 0.982 | best ep 18.0 | gap 0.010 | 0.03s
+lr=5.0                             div 0 unst 1 coll 2 | val loss 0.4311±0.2151 | val acc 0.737 | best ep 7.0 | gap -0.011 | 0.02s
+
+== batch ==
+batch_size=8                       div 0 unst 0 coll 0 | val loss 0.0309±0.0063 | val acc 0.985 | best ep 19.3 | gap 0.008 | 0.08s
+batch_size=32                      div 0 unst 0 coll 0 | val loss 0.0357±0.0048 | val acc 0.985 | best ep 80.3 | gap 0.008 | 0.07s
+batch_size=128                     div 0 unst 0 coll 0 | val loss 0.0389±0.0069 | val acc 0.980 | best ep 239.7 | gap 0.014 | 0.09s
+batch_size=341                     div 0 unst 0 coll 0 | val loss 0.0531±0.0137 | val acc 0.977 | best ep 299.0 | gap 0.012 | 0.07s
+
+== optimizer ==
+optimizer=sgd,lr=0.1               div 0 unst 0 coll 0 | val loss 0.0357±0.0048 | val acc 0.985 | best ep 80.3 | gap 0.008 | 0.07s
+optimizer=momentum,lr=0.01         div 0 unst 0 coll 0 | val loss 0.0373±0.0048 | val acc 0.980 | best ep 91.7 | gap 0.016 | 0.09s
+optimizer=adam,lr=0.001            div 0 unst 0 coll 0 | val loss 0.0414±0.0147 | val acc 0.982 | best ep 112.3 | gap 0.011 | 0.16s
+
+== weight_decay ==
+weight_decay=0.0                   div 0 unst 0 coll 0 | val loss 0.0357±0.0048 | val acc 0.985 | best ep 80.3 | gap 0.008 | 0.07s
+weight_decay=0.001                 div 0 unst 0 coll 0 | val loss 0.0313±0.0047 | val acc 0.982 | best ep 127.0 | gap 0.015 | 0.11s
+weight_decay=0.01                  div 0 unst 0 coll 0 | val loss 0.0357±0.0023 | val acc 0.988 | best ep 111.3 | gap 0.003 | 0.10s

@@ -1,7 +1,7 @@
 lr           lr=0.001                         seed 0 | epochs 300 best 299 | val acc 0.956 | 0.21s
-lr           lr=0.001                         seed 1 | epochs 300 best 299 | val acc 0.956 | 0.22s
-lr           lr=0.001                         seed 2 | epochs 300 best 299 | val acc 0.974 | 0.23s
-lr           lr=0.01                          seed 0 | epochs 300 best 299 | val acc 0.965 | 0.21s
+lr           lr=0.001                         seed 1 | epochs 300 best 299 | val acc 0.956 | 0.21s
+lr           lr=0.001                         seed 2 | epochs 300 best 299 | val acc 0.974 | 0.21s
+lr           lr=0.01                          seed 0 | epochs 300 best 299 | val acc 0.965 | 0.22s
 lr           lr=0.01                          seed 1 | epochs 300 best 299 | val acc 0.974 | 0.21s
 lr           lr=0.01                          seed 2 | epochs 300 best 299 | val acc 0.974 | 0.21s
 lr           lr=0.1                           seed 0 | epochs 142 best 121 | val acc 0.991 | 0.10s
@@ -10,7 +10,7 @@ lr           lr=0.1                           seed 2 | epochs  91 best 70 | val 
 lr           lr=0.5                           seed 0 | epochs  51 best 30 | val acc 0.982 | 0.04s
 lr           lr=0.5                           seed 1 | epochs  33 best 12 | val acc 0.982 | 0.02s
 lr           lr=0.5                           seed 2 | epochs  33 best 12 | val acc 0.982 | 0.02s
-lr           lr=5.0                           seed 0 | epochs  21 best 0 | val acc 0.982 | 0.01s | unstable
+lr           lr=5.0                           seed 0 | epochs  21 best 0 | val acc 0.982 | 0.02s | unstable
 lr           lr=5.0                           seed 1 | epochs  21 best 0 | val acc 0.596 | 0.01s | collapsed
 lr           lr=5.0                           seed 2 | epochs  42 best 21 | val acc 0.632 | 0.03s | collapsed
 batch        batch_size=8                     seed 0 | epochs  44 best 23 | val acc 0.982 | 0.09s
@@ -18,22 +18,22 @@ batch        batch_size=8                     seed 1 | epochs  33 best 12 | val 
 batch        batch_size=8                     seed 2 | epochs  44 best 23 | val acc 0.991 | 0.09s
 batch        batch_size=32                    seed 0 | epochs 142 best 121 | val acc 0.991 | 0.10s
 batch        batch_size=32                    seed 1 | epochs  71 best 50 | val acc 0.982 | 0.05s
-batch        batch_size=32                    seed 2 | epochs  91 best 70 | val acc 0.982 | 0.06s
+batch        batch_size=32                    seed 2 | epochs  91 best 70 | val acc 0.982 | 0.07s
 batch        batch_size=128                   seed 0 | epochs 300 best 299 | val acc 0.974 | 0.10s
 batch        batch_size=128                   seed 1 | epochs 162 best 141 | val acc 0.982 | 0.06s
 batch        batch_size=128                   seed 2 | epochs 300 best 279 | val acc 0.982 | 0.10s
-batch        batch_size=341                   seed 0 | epochs 300 best 299 | val acc 0.974 | 0.08s
-batch        batch_size=341                   seed 1 | epochs 300 best 299 | val acc 0.982 | 0.08s
-batch        batch_size=341                   seed 2 | epochs 300 best 299 | val acc 0.974 | 0.07s
+batch        batch_size=341                   seed 0 | epochs 300 best 299 | val acc 0.974 | 0.07s
+batch        batch_size=341                   seed 1 | epochs 300 best 299 | val acc 0.982 | 0.07s
+batch        batch_size=341                   seed 2 | epochs 300 best 299 | val acc 0.974 | 0.08s
 optimizer    optimizer=sgd,lr=0.1             seed 0 | epochs 142 best 121 | val acc 0.991 | 0.10s
 optimizer    optimizer=sgd,lr=0.1             seed 1 | epochs  71 best 50 | val acc 0.982 | 0.05s
 optimizer    optimizer=sgd,lr=0.1             seed 2 | epochs  91 best 70 | val acc 0.982 | 0.06s
 optimizer    optimizer=momentum,lr=0.01       seed 0 | epochs 121 best 100 | val acc 0.974 | 0.09s
 optimizer    optimizer=momentum,lr=0.01       seed 1 | epochs  72 best 51 | val acc 0.982 | 0.06s
 optimizer    optimizer=momentum,lr=0.01       seed 2 | epochs 145 best 124 | val acc 0.982 | 0.11s
-optimizer    optimizer=adam,lr=0.001          seed 0 | epochs 132 best 111 | val acc 0.982 | 0.16s
+optimizer    optimizer=adam,lr=0.001          seed 0 | epochs 132 best 111 | val acc 0.982 | 0.15s
 optimizer    optimizer=adam,lr=0.001          seed 1 | epochs 111 best 90 | val acc 0.974 | 0.13s
-optimizer    optimizer=adam,lr=0.001          seed 2 | epochs 157 best 136 | val acc 0.991 | 0.19s
+optimizer    optimizer=adam,lr=0.001          seed 2 | epochs 157 best 136 | val acc 0.991 | 0.18s
 weight_decay weight_decay=0.0                 seed 0 | epochs 142 best 121 | val acc 0.991 | 0.10s
 weight_decay weight_decay=0.0                 seed 1 | epochs  71 best 50 | val acc 0.982 | 0.05s
 weight_decay weight_decay=0.0                 seed 2 | epochs  91 best 70 | val acc 0.982 | 0.07s
