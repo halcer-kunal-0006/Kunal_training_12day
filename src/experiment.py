@@ -92,3 +92,13 @@ def summarize(rows):
                         val_loss_min_mean=vl, val_loss_min_std=vl_s, val_acc_mean=va, val_acc_std=va_s,
                         best_epoch_mean=be, epochs_run_mean=er, seconds_mean=sec, gap_mean=gap))
     return out
+
+
+def evaluate_on_test(cfg, seed):
+    """Train with cfg, then score the best-validation weights on the TEST set. Use only for the final report."""
+    d = _data()
+    model = make_model(seed)
+    fit(model, d, lr=cfg["lr"], batch_size=cfg["batch_size"], epochs=cfg["epochs"], patience=cfg["patience"],
+        seed=seed, optimizer=cfg["optimizer"], weight_decay=cfg["weight_decay"])
+    p = model.forward(d["X_test"])
+    return dict(loss=bce(p, d["y_test"]), **metrics(d["y_test"], p))

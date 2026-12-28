@@ -112,3 +112,10 @@ def test_healthy_run_with_high_initial_loss_is_not_unstable():
     r = run_one(dict(BASE, epochs=60, patience=60), 0)
     assert r["val_loss"][0] > 3 * min(r["val_loss"])
     assert r["unstable"] is False
+
+
+def test_evaluate_on_test_is_deterministic_and_complete():
+    from src.experiment import evaluate_on_test
+    a, b = evaluate_on_test(FAST, 0), evaluate_on_test(FAST, 0)
+    assert a == b and {"loss", "accuracy", "precision", "recall", "f1", "confusion"} <= set(a)
+    assert sum(map(sum, a["confusion"])) == 114  # every test row counted once
