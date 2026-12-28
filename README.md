@@ -2,7 +2,7 @@
 
 Day 11 gave me a network that works. This project asks a different question: which of my training settings matter, and how would I know? I changed the learning rate, batch size, optimizer and weight decay one at a time on the same NumPy network, ran each setting with 3 seeds, and saved every curve.
 
-The honest headline: **batch size and learning rate change how fast training gets there, and a learning rate that is too small or too big breaks it. Past that, nothing I tried beat the Day 11 settings by more than the noise between seeds.** On the test set the baseline scores 97.4% and my "chosen" setting 97.7%, and that gap is smaller than the seed-to-seed spread.
+Batch size and learning rate change how fast training gets there, and a learning rate that is too small or too big breaks it. Nothing else I tried beat the Day 11 settings by more than the noise between seeds. On the test set the baseline scores 97.4% and my "chosen" setting 97.7%, and that gap is smaller than the seed-to-seed spread.
 
 ## Quick start
 
@@ -85,7 +85,7 @@ Numbers are mean over 3 seeds, with the std in brackets where it matters. "Best 
 | momentum 0.9, lr 0.01 | 0.037 (±0.005) | 0.980 | 92 | 0.79 |
 | Adam, lr 0.001 | 0.041 (±0.015) | 0.982 | 112 | 1.19 |
 
-My prediction failed: plain SGD reached its best epoch first. But each optimizer got **one** learning rate that I picked by habit, not by tuning, so this says "at these settings", not "SGD is faster than Adam". Adam also costs about 1.7x more per epoch.
+My prediction failed: plain SGD reached its best epoch first. But each optimizer got **one** learning rate that I picked by habit, not by tuning, so the result only holds at these settings. Adam also costs about 1.7x more per epoch.
 
 ### Weight decay (`results/weight_decay_curves.png`)
 
@@ -95,7 +95,7 @@ My prediction failed: plain SGD reached its best epoch first. But each optimizer
 | 0.001 | 0.031 (±0.005) | 0.982 | 0.015 | 127 |
 | 0.01 | 0.036 (±0.002) | 0.988 | 0.003 | 111 |
 
-The train/validation gap does not shrink steadily (0.008, 0.015, 0.003), and every gap here is under one validation row. The validation-loss gain from 0.001 is 0.004, and the seed std is 0.005. So: **no evidence either way.** Early stopping was already limiting overfitting.
+The train/validation gap does not shrink steadily (0.008, 0.015, 0.003), and every gap here is under one validation row. The validation-loss gain from 0.001 is 0.004, and the seed std is 0.005. That is no evidence either way. Early stopping was already limiting overfitting.
 
 ## Did my predictions hold?
 
@@ -120,7 +120,7 @@ The selection rule, fixed before the test set was touched: take the setting with
 | Baseline (lr 0.1) | 0.088 (±0.010) | 0.974 (±0.007) | 0.977 | 0.981 |
 | Chosen (lr 0.5) | 0.090 (±0.013) | 0.977 (±0.004) | 0.977 | 0.986 |
 
-These are the same within noise. "Chosen" means "same quality in about 40% of the epochs", not "better". (Day 11's single run scored 97.4% too, which matches the baseline's mean.)
+These are the same within noise. The chosen setting matches the baseline in about 40% of the epochs; it isn't more accurate. (Day 11's single run scored 97.4% too, which matches the baseline's mean.)
 
 ## What worked, what didn't, what's still uncertain
 
