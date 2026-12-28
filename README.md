@@ -206,11 +206,18 @@ tests/              64 tests
 
 ## Daily report
 
-- **Topics learned:** how epochs, batch size and shuffling shape training; SGD vs momentum vs Adam; learning-rate sensitivity; weight decay and early stopping; seeds and run records for reproducibility.
-- **What I can explain without notes:** the four viva answers above and the update rules for the three optimizers.
-- **Implementation completed:** optimizers, extended `fit`, experiment runner, driver, final evaluation, 64 tests, this README.
-- **Tests/experiment results:** `pytest` 64 passed. Matrix of 15 settings x 3 seeds in `results/`. Test accuracy: baseline 97.4%, chosen 97.7%, equal within noise.
-- **One bug or challenge and its root cause:** my `unstable` flag fired on almost every run, even the baseline. Root cause: I compared the highest validation loss over *all* epochs with the best, and epoch 0 is always more than 3x the best, because that is where learning starts. Fix: only look at epochs from the best one onward. I wrote a failing test for it first, then the fix. Related: I assumed lr 1e6 would raise "diverged", but it didn't. The neurons died instead and the weights stayed finite, so I added a separate `collapsed` flag.
-- **One design decision and why:** I wrote the hypotheses and the selection rule before running or looking at the test set, so the report couldn't be tuned to match the data. Several predictions failed, and that's fine.
-- **Blocker and what I tried:** none that stopped the work. The nearest was no real winner among the settings, so I stopped hunting for one and reported "same quality, fewer epochs".
-- **Tomorrow's plan:** tune each optimizer's learning rate fairly, run 10 or more seeds on the close calls, try dropout, and compare to logistic regression.
+**Topics learned:** Epochs, batch size and shuffling, and how each one changes training. SGD, momentum and Adam, and how sensitive training is to the learning rate. Weight decay and early stopping. Using seeds and saved run records so results can be compared.
+
+**What I can explain without notes:** What a too-high learning rate does, how early stopping works, why batch size changes the number of updates, and why one run isn't enough. The answers are in the viva section above, with numbers from my own runs.
+
+**Implementation completed:** Three optimizers, a training loop that takes an optimizer and weight decay, a runner that does one config for one seed, a driver for four experiments with 3 seeds each, and a final test evaluation. 64 tests, saved curves and logs, and this README.
+
+**Tests/experiment results:** 64 tests pass. Batch size had the clearest effect: batch 8 reached its best epoch around epoch 19 and full batch never did. Learning rates of 0.001 and 0.01 were still underfitting at 300 epochs, and 5.0 broke. Optimizer and weight decay made no difference beyond seed noise. Test accuracy was 97.4% for the baseline and 97.7% for lr 0.5, which is the same within noise.
+
+**One bug or challenge and its root cause:** My `unstable` flag fired on almost every run, including the baseline. The cause was that I compared the highest validation loss over all epochs with the best one, and epoch 0 is always much higher than the best because that's where learning starts. I fixed it by only looking at epochs after the best one, and I wrote a failing test for it first. I also expected lr 1e6 to trigger the "diverged" error. It didn't, because the ReLUs died and the weights stayed finite, so I added a separate `collapsed` flag.
+
+**One design decision and why:** I wrote the hypotheses and the rule for picking the final setting before running anything and before touching the test set. That way I couldn't adjust them to match the results. Several of my predictions turned out wrong, and I reported them as wrong.
+
+**Blocker and what I tried:** Nothing stopped me. The closest thing was that no setting clearly beat the baseline. I checked whether the gaps were bigger than the seed spread, they weren't, so I reported "same quality, fewer epochs" and didn't pick a winner.
+
+**Tomorrow's plan:** Tune each optimizer's learning rate properly, run 10 or more seeds on the close calls, try dropout, and compare against logistic regression.
