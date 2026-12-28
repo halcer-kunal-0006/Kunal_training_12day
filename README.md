@@ -13,6 +13,16 @@ uv venv .venv && uv pip install --python .venv/bin/python -r requirements.txt
 .venv/bin/python final_eval.py       # scores baseline vs chosen on the test set, once
 ```
 
+### Test run and output
+
+![pytest -v: 64 passed](results/screenshots/pytest.png)
+
+![run_experiments.py summary](results/screenshots/run_experiments.png)
+
+![final_eval.py test numbers](results/screenshots/final_eval.png)
+
+These images are rendered from the saved text output (`results/*_output.txt`) by `make_screenshots.py`, not captured from a live terminal. The text files hold the same output.
+
 ## What I wanted to find out
 
 I wrote these predictions in `docs/hypotheses.md` and committed them **before** running anything, so I couldn't bend them to fit the results.
@@ -178,6 +188,7 @@ src/train.py        training loop with optimizer, weight decay, early stopping (
 src/experiment.py   run one config for one seed, run a grid, summarise over seeds
 run_experiments.py  runs the four grids, writes results/
 final_eval.py       baseline vs chosen on the test set
+make_screenshots.py renders saved output text into results/screenshots/*.png
 docs/               hypotheses.md (written first), analysis.md, implementation plan
 results/            per-run JSON with full curves, summary.csv, *_curves.png, log.txt, run_info.json, final_test.json
 tests/              64 tests
